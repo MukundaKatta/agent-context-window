@@ -12,10 +12,14 @@ requires-python = ">=3.9"
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=7", "ruff>=0.4"]
+# The test suite uses the standard-library ``unittest`` module, so the only
+# dev tool is the linter.
+dev = ["ruff>=0.4"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/agent_context_window"]
+# Ship the PEP 561 marker so downstream type checkers honour the inline hints.
+artifacts = ["src/agent_context_window/py.typed"]
 
 [tool.ruff]
 line-length = 88
