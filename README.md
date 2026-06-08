@@ -45,7 +45,8 @@ pip install agent-context-window
 - `fraction()` and `fraction_available()` for proportional checks
 - `used_by_label(label)` and `labels()` for breakdown queries
 - `reset()` to reuse for the next call
-- Zero dependencies
+- Fully type-hinted and ships a `py.typed` marker (PEP 561)
+- Zero runtime dependencies
 
 ## API
 
@@ -74,6 +75,22 @@ w.log()                -> list[dict]
 w.summary()            -> dict
 
 w.max_tokens           -> int   (property)
+```
+
+## Development
+
+The test suite uses only the standard-library `unittest` module, so it runs
+with no third-party packages installed:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Linting (optional) uses [ruff](https://docs.astral.sh/ruff/):
+
+```bash
+pip install -e ".[dev]"
+ruff check src tests
 ```
 
 ## License
